@@ -55,6 +55,8 @@ CREATE TRIGGER flight_track_insert BEFORE INSERT ON flight_track
    BEGIN
       SET NEW.create_date = NOW();
       SET NEW.modify_date = '0000-00-00 00:00:00';
+
+      SET NEW.partition_key = MONTH(NOW());
    END; $$
 DELIMITER ;
  

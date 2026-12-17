@@ -95,13 +95,28 @@ CREATE TABLE flight_track
 
     flight_linked           INTEGER         DEFAULT 0,
 
+    partition_key           INTEGER         NOT NULL,
+
     create_date             DATETIME        DEFAULT NULL,
     modify_date             DATETIME        DEFAULT NULL,
 
-    PRIMARY KEY(track_seq),
-    FOREIGN KEY(aircraft_seq) REFERENCES aircraft(aircraft_seq),
-    FOREIGN KEY(flight_seq) REFERENCES flight(flight_seq)
-) ENGINE=InnoDB;
+    PRIMARY KEY(track_seq, partition_key)
+) ENGINE=InnoDB
+PARTITION BY LIST(partition_key)
+(
+    PARTITION January   VALUES IN (1),
+    PARTITION February  VALUES IN (2),
+    PARTITION March     VALUES IN (3),
+    PARTITION April     VALUES IN (4),
+    PARTITION May       VALUES IN (5),
+    PARTITION June      VALUES IN (6),
+    PARTITION July      VALUES IN (7),
+    PARTITION August    VALUES IN (8),
+    PARTITION September VALUES IN (9),
+    PARTITION October   VALUES IN (10),
+    PARTITION November  VALUES IN (11),
+    PARTITION December  VALUES IN (12)
+);
 
 CREATE INDEX aircraft_track_ndx
     ON flight_track(aircraft_seq);

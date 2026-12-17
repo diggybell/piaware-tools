@@ -29,6 +29,8 @@ SELECT CONCAT('N', m.n_number) AS n_number,
          LEFT JOIN faa.acftref a ON (m.mfr_mdl_code = a.code)
          LEFT JOIN faa.engine e ON (m.eng_mfr_mdl = e.code);
 
+USE piaware;
+
 DROP VIEW IF EXISTS us_aircraft_view;
 CREATE VIEW us_aircraft_view AS
 SELECT
